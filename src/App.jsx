@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { AnimatePresence, motion, useScroll, useSpring, useMotionValue, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useScroll, useSpring, useMotionValue, useTransform, useMotionValueEvent } from 'framer-motion'
 import Lenis from 'lenis'
 import * as Icons from 'lucide-react'
 import { Github, Linkedin, Mail, Download, ArrowUpRight, ArrowUp, X, ExternalLink, Menu, MapPin, Briefcase, GraduationCap, Award } from 'lucide-react'
@@ -32,19 +32,42 @@ function Loader({ done }) {
 }
 
 
+const NAV = ['about', 'skills', 'projects', 'experience', 'education', 'contact']
+
 function Nav() {
   const [open, setOpen] = useState(false)
-  const links = ['about', 'skills', 'projects', 'experience', 'education', 'contact']
+  const [hidden, setHidden] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const [active, setActive] = useState('home')
+  const { scrollY } = useScroll()
+  useMotionValueEvent(scrollY, 'change', (y) => {
+    const d = y - (scrollY.getPrevious() ?? 0)
+    setScrolled(y > 24)
+    if (y < 120 || open) setHidden(false)
+    else if (d > 4) setHidden(true)
+    else if (d < -4) setHidden(false)
+  })
+  useEffect(() => {
+    const obs = new IntersectionObserver((es) => es.forEach(e => e.isIntersecting && setActive(e.target.id)), { rootMargin: '-40% 0px -55% 0px' })
+    ;['home', ...NAV].forEach(id => { const el = document.getElementById(id); el && obs.observe(el) })
+    return () => obs.disconnect()
+  }, [])
+  const link = (id, label) => (
+    <a key={id} href={'#' + id} className={active === id ? 'act' : ''} aria-current={active === id ? 'true' : undefined} onClick={() => setOpen(false)}>
+      {active === id && <motion.i layoutId="navpill" className="pill-bg" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
+      <span>{label}</span>
+    </a>
+  )
   return (
-    <header className="nav">
+    <motion.header className={'nav' + (scrolled ? ' scrolled' : '')} animate={{ y: hidden && !open ? '-140%' : 0 }} transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }} onFocusCapture={() => setHidden(false)}>
       <a href="#home" className="brand" aria-label={NAME + ' — home'}><Logo size={34} /><span className="brand-text">Asif<b>Mostofa</b></span></a>
       <nav className={open ? 'links open' : 'links'} aria-label="Primary">
-        <a href="#home" onClick={() => setOpen(false)}>Home</a>
-        {links.map(l => <a key={l} href={'#' + l} onClick={() => setOpen(false)}>{l}</a>)}
+        {link('home', 'Home')}
+        {NAV.map(l => link(l, l))}
         <a href={CV} download className="btn primary sm navcv" onClick={() => setOpen(false)}><Download size={14} /> Download CV</a>
       </nav>
       <button className="burger" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open}>{open ? <X size={20} /> : <Menu size={20} />}</button>
-    </header>
+    </motion.header>
   )
 }
 
