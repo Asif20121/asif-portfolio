@@ -145,12 +145,12 @@ function Skills() {
   )
 }
 
-function Thumb({ p, big }) {
-  const img = p.images?.[0]
+function Thumb({ p, big, idx = 0 }) {
+  const img = p.images?.[idx]
   return (
     <div className={'thumb' + (big ? ' big' : '')}>
       {img ? <img src={`${base}projects/${p.slug}/${img}`} alt={p.title + ' screenshot'} loading="lazy" /> :
-        <div className="ph-tile" aria-hidden><Ico name={p.icon} size={big ? 44 : 38} /><span>Screenshot coming soon</span></div>}
+        <div className="ph-tile" aria-hidden><span className="ph-glow" /><Ico name={p.icon} size={big ? 56 : 46} /></div>}
     </div>
   )
 }
@@ -165,6 +165,8 @@ function Links({ p }) {
 function Projects() {
   const [filter, setFilter] = useState('all')
   const [open, setOpen] = useState(null)
+  const [shot, setShot] = useState(0)
+  useEffect(() => setShot(0), [open])
   useEffect(() => {
     const sync = () => { const h = location.hash; setOpen(h.startsWith('#project-') ? h.slice(9) : null) }
     sync(); window.addEventListener('hashchange', sync)
@@ -197,14 +199,15 @@ function Projects() {
           ))}
         </AnimatePresence>
       </motion.div>
-      <p className="note">Real screenshots will replace the placeholders as they are added. Demo and repository links are shown only where available.</p>
+      <p className="note">Demo and repository links are shown only where available.</p>
       <AnimatePresence>
         {p && (
           <motion.div className="modal-bg" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={close}>
             <motion.div className="modal" role="dialog" aria-modal="true" aria-label={p.title} initial={{ y: 40, scale: 0.97 }} animate={{ y: 0, scale: 1 }} exit={{ y: 20, opacity: 0 }} onClick={e => e.stopPropagation()}>
               <button className="close" onClick={close} aria-label="Close"><X size={18} /></button>
-              <Thumb p={p} big />
-              {p.images.length > 1 && <div className="gallery">{p.images.slice(1).map(im => <img key={im} src={`${base}projects/${p.slug}/${im}`} alt={p.title + ' screenshot'} loading="lazy" />)}</div>}
+              <Thumb p={p} big idx={shot} />
+              {p.images.length > 1 && <div className="gallery">{p.images.map((im, i) => <button key={im} className={i === shot ? 'on' : ''} onClick={() => setShot(i)} aria-label={'Show screenshot ' + (i + 1)}><img src={`${base}projects/${p.slug}/${im}`} alt="" loading="lazy" /></button>)}</div>}
+              {p.imageNote && <p className="cap">{p.imageNote}</p>}
               <p className="p-cat">{p.category}</p>
               <h3>{p.title}</h3>
               <p>{p.overview}</p>
