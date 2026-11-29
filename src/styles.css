@@ -143,3 +143,17 @@ a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
 .ph-tile svg{position:relative;z-index:1;filter:drop-shadow(0 0 18px rgba(120,140,255,.7));animation:fl 6s ease-in-out infinite}.ph-glow{position:absolute;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(56,213,255,.28),transparent 70%)}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:-4px 0 14px}.gallery button{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:none;cursor:pointer;opacity:.6;transition:.2s}.gallery button.on,.gallery button:hover{opacity:1;border-color:var(--blue)}.gallery img{aspect-ratio:16/10;object-fit:cover;object-position:top;border:0!important;border-radius:0!important;width:100%}
 .cap{font-size:.78rem!important;color:var(--mu);font-style:italic}
+
+/* logo, form, mock pill */
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--hd);font-weight:700;font-size:1.05rem;letter-spacing:-.01em}.brand .logo{filter:drop-shadow(0 4px 14px rgba(79,91,255,.55));transition:transform .4s cubic-bezier(.22,1,.36,1)}.brand:hover .logo{transform:rotate(-8deg) scale(1.08)}
+.brand-text b{font-weight:500;color:var(--mu);margin-left:.3em}
+.loader .logo{filter:drop-shadow(0 10px 40px rgba(79,91,255,.7))}.logo.draw .lp{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.1s .15s ease forwards}@keyframes dr{to{stroke-dashoffset:0}}
+.foot-brand{display:flex;gap:12px;align-items:center;line-height:1.35}
+.mockpill{position:absolute;left:12px;bottom:12px;padding:4px 10px;border-radius:99px;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:#cfd5ff;background:rgba(8,10,22,.72);border:1px solid rgba(140,150,255,.35);backdrop-filter:blur(6px)}
+.thumb{position:relative}
+.contact{grid-template-columns:1fr 1fr!important;gap:clamp(30px,5vw,64px)}.c-left{display:grid;gap:22px;align-content:start}.c-left .c-links{display:grid;gap:12px}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.form .btn:disabled{opacity:.6;cursor:progress}.status{min-height:1.4em;font-size:.88rem;margin:0}.status.ok{color:#7ff0b0}.status.err{color:#ffb4a8}.status a{text-decoration:underline}
+@media(max-width:860px){.contact{grid-template-columns:1fr!important}.brand-text b{display:none}}
+.mockpill{left:auto!important;bottom:auto!important;right:10px;top:8px;padding:3px 9px;font-size:.58rem}
+.brand .brand-text{color:var(--tx)}

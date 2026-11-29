@@ -26,3 +26,10 @@ Add `demo: 'https://…'` or `repo: 'https://…'` to a project and its button a
 
 ### CV
 `public/Asif_Mostofa_Md_Nishat_CV.pdf` (replace the file in place to update).
+
+### Contact form
+The form posts to [FormSubmit](https://formsubmit.co) (`FORM_ENDPOINT` in `src/data.js`) and emails each message to asif.mostofa2014@gmail.com.
+**One-time activation:** after publishing, send one test message from the live site. FormSubmit emails an activation link to that address — click it once, and all later messages arrive directly in your inbox. Check Spam if you don't see it.
+
+### Illustrative previews
+Projects marked `mock: true` in `src/data.js` use designed UI mockups (tagged "Illustrative preview" on the site), not real screenshots. To replace one: delete its `1-preview.jpg` in `src/assets/projects/<slug>/`, add your real screenshots, and remove `mock: true`.

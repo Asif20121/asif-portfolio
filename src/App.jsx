@@ -5,8 +5,9 @@ import * as Icons from 'lucide-react'
 import { Github, Linkedin, Mail, Download, ArrowUpRight, ArrowUp, X, ExternalLink, Menu, MapPin, Briefcase, GraduationCap, Award } from 'lucide-react'
 import { Reveal, Magnetic, Cursor, Section } from './components/ui.jsx'
 import { TypeRoles, Terminal, Marquee, OrbitRing, Counter } from './components/fx.jsx'
+import Logo from './components/Logo.jsx'
 import { shots } from './images.js'
-import { NAME, TITLE, EMAIL, GITHUB, LINKEDIN, LOCATION, CV, base, filters, skillGroups, projects, experience, education, training } from './data.js'
+import { NAME, TITLE, EMAIL, GITHUB, LINKEDIN, LOCATION, CV, base, FORM_ENDPOINT, filters, skillGroups, projects, experience, education, training } from './data.js'
 
 const Ico = ({ name, size = 20 }) => { const C = Icons[name] || Icons.Code2; return <C size={size} aria-hidden /> }
 
@@ -24,7 +25,7 @@ function canRender3D() {
 function Loader({ done }) {
   return (
     <motion.div className="loader" exit={{ opacity: 0, scale: 1.04 }} transition={{ duration: 0.7 }} role="status" aria-label="Loading">
-      <div className="loader-mark">A<span>.</span></div>
+      <Logo size={76} draw />
       <div className="loader-bar"><motion.i initial={{ width: 0 }} animate={{ width: '100%' }} transition={{ duration: 1.3, ease: 'easeInOut' }} onAnimationComplete={done} /></div>
     </motion.div>
   )
@@ -36,7 +37,7 @@ function Nav() {
   const links = ['about', 'skills', 'projects', 'experience', 'education', 'contact']
   return (
     <header className="nav">
-      <a href="#home" className="brand" aria-label={NAME + ' — home'}>ASIF<span>.</span></a>
+      <a href="#home" className="brand" aria-label={NAME + ' — home'}><Logo size={34} /><span className="brand-text">Asif<b>Mostofa</b></span></a>
       <nav className={open ? 'links open' : 'links'} aria-label="Primary">
         <a href="#home" onClick={() => setOpen(false)}>Home</a>
         {links.map(l => <a key={l} href={'#' + l} onClick={() => setOpen(false)}>{l}</a>)}
@@ -150,8 +151,9 @@ function Thumb({ p, big, idx = 0 }) {
   const img = (shots[p.slug] || [])[idx]
   return (
     <div className={'thumb' + (big ? ' big' : '')}>
-      {img ? <img src={img} alt={p.title + ' screenshot'} loading="lazy" /> :
+      {img ? <img src={img} alt={p.mock ? 'Illustrative UI preview of ' + p.title : p.title + ' screenshot'} loading="lazy" /> :
         <div className="ph-tile" aria-hidden><span className="ph-glow" /><Ico name={p.icon} size={big ? 56 : 46} /></div>}
+    {p.mock && img && <span className="mockpill">Illustrative preview</span>}
     </div>
   )
 }
@@ -208,7 +210,8 @@ function Projects() {
               <button className="close" onClick={close} aria-label="Close"><X size={18} /></button>
               <Thumb p={p} big idx={shot} />
               {(shots[p.slug] || []).length > 1 && <div className="gallery">{shots[p.slug].map((im, i) => <button key={im} className={i === shot ? 'on' : ''} onClick={() => setShot(i)} aria-label={'Show screenshot ' + (i + 1)}><img src={im} alt="" loading="lazy" /></button>)}</div>}
-              {shots[p.slug]?.length > 0 && p.imageNote && <p className="cap">{p.imageNote}</p>}
+              {p.mock && <p className="cap">Illustrative UI preview — a designed mockup of the project, not a screenshot of the live application.</p>}
+              {!p.mock && shots[p.slug]?.length > 0 && p.imageNote && <p className="cap">{p.imageNote}</p>}
               <p className="p-cat">{p.category}</p>
               <h3>{p.title}</h3>
               <p>{p.overview}</p>
@@ -265,19 +268,52 @@ function Education() {
   )
 }
 
+function ContactForm() {
+  const empty = { name: '', email: '', message: '', hp: '' }
+  const [f, setF] = useState(empty)
+  const [st, setSt] = useState('idle')
+  const on = (k) => (e) => setF({ ...f, [k]: e.target.value })
+  const submit = async (e) => {
+    e.preventDefault()
+    if (f.hp) return
+    setSt('sending')
+    try {
+      const r = await fetch(FORM_ENDPOINT, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ name: f.name, email: f.email, message: f.message, _subject: 'Portfolio message from ' + f.name, _template: 'table', _captcha: 'false' })
+      })
+      const d = await r.json().catch(() => ({}))
+      if (r.ok && (d.success === true || d.success === 'true')) { setSt('ok'); setF(empty) } else throw new Error('failed')
+    } catch { setSt('err') }
+  }
+  return (
+    <form className="form" onSubmit={submit} noValidate={false}>
+      <label>Name<input required value={f.name} onChange={on('name')} autoComplete="name" maxLength={80} disabled={st === 'sending'} /></label>
+      <label>Email<input required type="email" value={f.email} onChange={on('email')} autoComplete="email" maxLength={120} disabled={st === 'sending'} /></label>
+      <label>Message<textarea required rows="5" value={f.message} onChange={on('message')} maxLength={3000} disabled={st === 'sending'} /></label>
+      <input className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" value={f.hp} onChange={on('hp')} />
+      <button className="btn primary" type="submit" disabled={st === 'sending'}>{st === 'sending' ? 'Sending…' : <>Send Message <ArrowUpRight size={16} /></>}</button>
+      <p className={'status ' + st} role="status" aria-live="polite">
+        {st === 'ok' && 'Thank you! Your message has been sent. I’ll reply to your email soon.'}
+        {st === 'err' && <>Sorry, the message could not be sent. Please email me directly at <a href={'mailto:' + EMAIL}>{EMAIL}</a>.</>}
+      </p>
+    </form>
+  )
+}
+
 function Contact() {
-  const rows = [
-    [Mail, 'Email', EMAIL, 'mailto:' + EMAIL], [Linkedin, 'LinkedIn', 'Asif Mostofa Md. Nishat', LINKEDIN], [Github, 'GitHub', 'github.com/Asif20121', GITHUB]
-  ]
+  const rows = [[Mail, 'Email', EMAIL, 'mailto:' + EMAIL], [Linkedin, 'LinkedIn', 'Asif Mostofa Md. Nishat', LINKEDIN], [Github, 'GitHub', 'github.com/Asif20121', GITHUB]]
   return (
     <Section id="contact" kicker="06 — Contact" title="Let’s build something useful together.">
       <div className="contact">
-        <Reveal><p className="lead">Open to software engineering opportunities and projects involving web applications, ERP and business software, e-commerce, and AI-powered automation.</p>
-          <div className="cta"><Magnetic href={'mailto:' + EMAIL} className="btn primary"><Mail size={16} /> Email Me</Magnetic><Magnetic href={CV} download className="btn ghost"><Download size={16} /> Download CV</Magnetic></div></Reveal>
-        <div className="c-links">
-          {rows.map(([I, l, v, h], i) => <Reveal key={l} delay={i * 0.08}><a href={h} {...(h.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})} className="c-row"><I size={18} /><span><small>{l}</small>{v}</span></a></Reveal>)}
-          <Reveal delay={0.24}><div className="c-row static"><MapPin size={18} /><span><small>Location</small>{LOCATION}</span></div></Reveal>
+        <div className="c-left">
+          <Reveal><p className="lead">Open to software engineering opportunities and projects involving web applications, ERP and business software, e-commerce, and AI-powered automation. Send me a message and I’ll get back to you.</p></Reveal>
+          <div className="c-links">
+            {rows.map(([I, l, v, h], i) => <Reveal key={l} delay={i * 0.08}><a href={h} {...(h.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})} className="c-row"><I size={18} /><span><small>{l}</small>{v}</span></a></Reveal>)}
+            <Reveal delay={0.24}><div className="c-row static"><MapPin size={18} /><span><small>Location</small>{LOCATION}</span></div></Reveal>
+          </div>
         </div>
+        <Reveal delay={0.1}><ContactForm /></Reveal>
       </div>
     </Section>
   )
@@ -286,7 +322,7 @@ function Contact() {
 function Footer() {
   return (
     <footer className="footer">
-      <div><strong>{NAME}</strong><br /><span>{TITLE}</span></div>
+      <div className="foot-brand"><Logo size={36} /><div><strong>{NAME}</strong><br /><span>{TITLE}</span></div></div>
       <div className="socials">
         <a href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={16} /></a>
         <a href={LINKEDIN} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={16} /></a>

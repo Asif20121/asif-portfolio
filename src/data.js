@@ -5,6 +5,7 @@ export const GITHUB = 'https://github.com/Asif20121'
 export const LINKEDIN = 'https://www.linkedin.com/in/asif-mostofa-md-nishat-457189353'
 export const LOCATION = 'Mirpur, Dhaka, Bangladesh'
 export const SITE = 'https://asif20121.github.io/asif-portfolio/'
+export const FORM_ENDPOINT = `https://formsubmit.co/ajax/${EMAIL}`
 export const base = import.meta.env.BASE_URL
 export const CV = base + 'Asif_Mostofa_Md_Nishat_CV.pdf'
 
@@ -25,22 +26,23 @@ export const skillGroups = [
 ]
 
 // Facts below come from the owner's CV and brief. Only the Document Intelligence entry was checked against source code.
+// `mock: true` marks a designed illustrative preview (not a real screenshot); delete it and the preview file once a real screenshot is added.
 // Screenshots: drop real images into src/assets/projects/<slug>/ — no code change needed (see src/images.js). `demo` / `repo`: add only verified URLs.
 export const projects = [
-  { id: 'inventory-management', slug: 'inventory-management', icon: 'Package', title: 'Laravel Inventory Management Software', cats: ['erp', 'inventory'], category: 'ERP / Inventory / Business Software',
+  { id: 'inventory-management', slug: 'inventory-management', mock: true, icon: 'Package', title: 'Laravel Inventory Management Software', cats: ['erp', 'inventory'], category: 'ERP / Inventory / Business Software',
     short: 'A Laravel-based stock and product management system for centralised business inventory.',
     overview: 'A Laravel-based inventory management application designed to help businesses manage products and stock through a centralised system.',
     stack: ['PHP', 'Laravel'] },
-  { id: 'ecommerce', slug: 'ecommerce', icon: 'ShoppingCart', title: 'E-commerce Website', cats: ['web'], category: 'E-commerce / Web Application',
+  { id: 'ecommerce', slug: 'ecommerce', mock: true, icon: 'ShoppingCart', title: 'E-commerce Website', cats: ['web'], category: 'E-commerce / Web Application',
     short: 'An online shopping and order management platform built with Laravel.',
     overview: 'An online shopping website providing customers with a digital shopping experience and supporting order management.',
     stack: ['PHP', 'Laravel'] },
-  { id: 'grocery-ecommerce', slug: 'grocery-ecommerce', icon: 'ShoppingBasket', title: 'Grocery E-commerce Website', cats: ['web'], category: 'Online Grocery / E-commerce',
+  { id: 'grocery-ecommerce', slug: 'grocery-ecommerce', mock: true, icon: 'ShoppingBasket', title: 'Grocery E-commerce Website', cats: ['web'], category: 'Online Grocery / E-commerce',
     short: 'An independent online-grocery project inspired by the grocery shopping experience of Chaldal.',
     overview: 'An independent grocery e-commerce project that explores how an online grocery business can organise products and categories and give customers a convenient shopping experience.',
     note: 'Independent project inspired by Chaldal’s shopping experience. It is not an official Chaldal product and has no affiliation with Chaldal.',
     stack: [] },
-  { id: 'background-remover', slug: 'background-remover', icon: 'Sparkles', title: 'AI Background Remover (BGR)', cats: ['ai'], category: 'Artificial Intelligence / Image Processing',
+  { id: 'background-remover', slug: 'background-remover', mock: true, icon: 'Sparkles', title: 'AI Background Remover (BGR)', cats: ['ai'], category: 'Artificial Intelligence / Image Processing',
     short: 'A Python-based application for removing image and video backgrounds with AI models.',
     overview: 'An AI-powered application for removing image and video backgrounds using machine-learning-based processing.',
     problem: 'Manually cutting subjects out of images and video is slow and repetitive.',
@@ -56,18 +58,18 @@ export const projects = [
     status: 'Working prototype. Accuracy has been evaluated on synthetic data only; per-user authentication is not implemented.',
     repo: 'https://github.com/Asif20121/document-intelligence',
     imageNote: 'Screenshots are from the running application, captured locally with the repository’s synthetic test invoices (no real business data).' },
-  { id: 'seafood-erp', slug: 'seafood-erp', icon: 'Factory', title: 'Seafood ERP & Costing System', cats: ['erp'], category: 'ERP / Seafood Industry / Automation',
+  { id: 'seafood-erp', slug: 'seafood-erp', mock: true, icon: 'Factory', title: 'Seafood ERP & Costing System', cats: ['erp'], category: 'ERP / Seafood Industry / Automation',
     short: 'An automated seafood costing and pricing system for business operations.',
     overview: 'A business application that automates seafood product costing and supports pricing decisions.',
     problem: 'Seafood costing and pricing involve repetitive calculations that are error-prone when done by hand.',
     solution: 'An application that automates the costing and pricing calculations.',
     stack: ['React', 'Vite', 'Node.js', 'Express.js', 'SQLite'],
     status: 'A migration to Python/Flask is planned and is not part of the current implementation.' },
-  { id: 'news-portal', slug: 'news-portal', icon: 'Newspaper', title: 'Dynamic News Portal', cats: ['web'], category: 'Content Management / Web Development',
+  { id: 'news-portal', slug: 'news-portal', mock: true, icon: 'Newspaper', title: 'Dynamic News Portal', cats: ['web'], category: 'Content Management / Web Development',
     short: 'A dynamic news publishing and content management website built with Laravel.',
     overview: 'A dynamic news publishing website for managing and publishing online news content through a content management system.',
     stack: ['PHP', 'Laravel'] },
-  { id: 'azmost-it', slug: 'azmost-it', icon: 'Globe', title: 'Azmost IT — Business Website', cats: ['site'], category: 'Business Website / Web Development',
+  { id: 'azmost-it', slug: 'azmost-it', mock: true, icon: 'Globe', title: 'Azmost IT — Business Website', cats: ['site'], category: 'Business Website / Web Development',
     short: 'A business website providing a professional online presence for digital services.',
     overview: 'A business website project providing a professional online presence for digital business services.',
     stack: ['React', 'Vite'], status: 'A FastAPI back end and PostgreSQL database are planned future development, not current features.',
