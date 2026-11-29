@@ -25,27 +25,27 @@ export const skillGroups = [
 ]
 
 // Facts below come from the owner's CV and brief. Only the Document Intelligence entry was checked against source code.
-// `images`: file names placed in public/projects/<slug>/ (real screenshots only). `demo` / `repo`: add only verified URLs.
+// Screenshots: drop real images into src/assets/projects/<slug>/ — no code change needed (see src/images.js). `demo` / `repo`: add only verified URLs.
 export const projects = [
   { id: 'inventory-management', slug: 'inventory-management', icon: 'Package', title: 'Laravel Inventory Management Software', cats: ['erp', 'inventory'], category: 'ERP / Inventory / Business Software',
     short: 'A Laravel-based stock and product management system for centralised business inventory.',
     overview: 'A Laravel-based inventory management application designed to help businesses manage products and stock through a centralised system.',
-    stack: ['PHP', 'Laravel'], images: [] },
+    stack: ['PHP', 'Laravel'] },
   { id: 'ecommerce', slug: 'ecommerce', icon: 'ShoppingCart', title: 'E-commerce Website', cats: ['web'], category: 'E-commerce / Web Application',
     short: 'An online shopping and order management platform built with Laravel.',
     overview: 'An online shopping website providing customers with a digital shopping experience and supporting order management.',
-    stack: ['PHP', 'Laravel'], images: [] },
+    stack: ['PHP', 'Laravel'] },
   { id: 'grocery-ecommerce', slug: 'grocery-ecommerce', icon: 'ShoppingBasket', title: 'Grocery E-commerce Website', cats: ['web'], category: 'Online Grocery / E-commerce',
     short: 'An independent online-grocery project inspired by the grocery shopping experience of Chaldal.',
     overview: 'An independent grocery e-commerce project that explores how an online grocery business can organise products and categories and give customers a convenient shopping experience.',
     note: 'Independent project inspired by Chaldal’s shopping experience. It is not an official Chaldal product and has no affiliation with Chaldal.',
-    stack: [], images: [] },
+    stack: [] },
   { id: 'background-remover', slug: 'background-remover', icon: 'Sparkles', title: 'AI Background Remover (BGR)', cats: ['ai'], category: 'Artificial Intelligence / Image Processing',
     short: 'A Python-based application for removing image and video backgrounds with AI models.',
     overview: 'An AI-powered application for removing image and video backgrounds using machine-learning-based processing.',
     problem: 'Manually cutting subjects out of images and video is slow and repetitive.',
     solution: 'An AI-based pipeline that removes the background automatically, with a React front end and a Flask back end.',
-    stack: ['Python', 'Flask', 'React', 'rembg', 'MODNet'], images: [] },
+    stack: ['Python', 'Flask', 'React', 'rembg', 'MODNet'] },
   { id: 'document-intelligence', slug: 'document-intelligence', icon: 'ScanText', title: 'AI-Powered Document Intelligence System', cats: ['ai'], category: 'AI / Document Processing / Automation',
     short: 'Upload invoices in PDF, image or spreadsheet form, extract the data, verify it and search it.',
     overview: 'An AI-powered system that processes business documents (PDF, JPG, PNG, TIFF, XLSX, XLS, CSV), extracts invoice data, validates and cross-verifies it, and makes it searchable.',
@@ -55,7 +55,6 @@ export const projects = [
     stack: ['Python', 'FastAPI', 'Celery', 'Redis', 'Tesseract OCR', 'OpenCV', 'pandas', 'Next.js'],
     status: 'Working prototype. Accuracy has been evaluated on synthetic data only; per-user authentication is not implemented.',
     repo: 'https://github.com/Asif20121/document-intelligence',
-    images: ['dashboard.jpg', 'invoice.jpg', 'search.jpg'],
     imageNote: 'Screenshots are from the running application, captured locally with the repository’s synthetic test invoices (no real business data).' },
   { id: 'seafood-erp', slug: 'seafood-erp', icon: 'Factory', title: 'Seafood ERP & Costing System', cats: ['erp'], category: 'ERP / Seafood Industry / Automation',
     short: 'An automated seafood costing and pricing system for business operations.',
@@ -63,16 +62,16 @@ export const projects = [
     problem: 'Seafood costing and pricing involve repetitive calculations that are error-prone when done by hand.',
     solution: 'An application that automates the costing and pricing calculations.',
     stack: ['React', 'Vite', 'Node.js', 'Express.js', 'SQLite'],
-    status: 'A migration to Python/Flask is planned and is not part of the current implementation.', images: [] },
+    status: 'A migration to Python/Flask is planned and is not part of the current implementation.' },
   { id: 'news-portal', slug: 'news-portal', icon: 'Newspaper', title: 'Dynamic News Portal', cats: ['web'], category: 'Content Management / Web Development',
     short: 'A dynamic news publishing and content management website built with Laravel.',
     overview: 'A dynamic news publishing website for managing and publishing online news content through a content management system.',
-    stack: ['PHP', 'Laravel'], images: [] },
+    stack: ['PHP', 'Laravel'] },
   { id: 'azmost-it', slug: 'azmost-it', icon: 'Globe', title: 'Azmost IT — Business Website', cats: ['site'], category: 'Business Website / Web Development',
     short: 'A business website providing a professional online presence for digital services.',
     overview: 'A business website project providing a professional online presence for digital business services.',
     stack: ['React', 'Vite'], status: 'A FastAPI back end and PostgreSQL database are planned future development, not current features.',
-    demo: 'https://azmostits.com/', images: [] }
+    demo: 'https://azmostits.com/' }
 ]
 
 export const experience = [

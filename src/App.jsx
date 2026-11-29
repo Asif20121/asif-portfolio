@@ -5,6 +5,7 @@ import * as Icons from 'lucide-react'
 import { Github, Linkedin, Mail, Download, ArrowUpRight, ArrowUp, X, ExternalLink, Menu, MapPin, Briefcase, GraduationCap, Award } from 'lucide-react'
 import { Reveal, Magnetic, Cursor, Section } from './components/ui.jsx'
 import { TypeRoles, Terminal, Marquee, OrbitRing, Counter } from './components/fx.jsx'
+import { shots } from './images.js'
 import { NAME, TITLE, EMAIL, GITHUB, LINKEDIN, LOCATION, CV, base, filters, skillGroups, projects, experience, education, training } from './data.js'
 
 const Ico = ({ name, size = 20 }) => { const C = Icons[name] || Icons.Code2; return <C size={size} aria-hidden /> }
@@ -146,10 +147,10 @@ function Skills() {
 }
 
 function Thumb({ p, big, idx = 0 }) {
-  const img = p.images?.[idx]
+  const img = (shots[p.slug] || [])[idx]
   return (
     <div className={'thumb' + (big ? ' big' : '')}>
-      {img ? <img src={`${base}projects/${p.slug}/${img}`} alt={p.title + ' screenshot'} loading="lazy" /> :
+      {img ? <img src={img} alt={p.title + ' screenshot'} loading="lazy" /> :
         <div className="ph-tile" aria-hidden><span className="ph-glow" /><Ico name={p.icon} size={big ? 56 : 46} /></div>}
     </div>
   )
@@ -206,8 +207,8 @@ function Projects() {
             <motion.div className="modal" role="dialog" aria-modal="true" aria-label={p.title} initial={{ y: 40, scale: 0.97 }} animate={{ y: 0, scale: 1 }} exit={{ y: 20, opacity: 0 }} onClick={e => e.stopPropagation()}>
               <button className="close" onClick={close} aria-label="Close"><X size={18} /></button>
               <Thumb p={p} big idx={shot} />
-              {p.images.length > 1 && <div className="gallery">{p.images.map((im, i) => <button key={im} className={i === shot ? 'on' : ''} onClick={() => setShot(i)} aria-label={'Show screenshot ' + (i + 1)}><img src={`${base}projects/${p.slug}/${im}`} alt="" loading="lazy" /></button>)}</div>}
-              {p.imageNote && <p className="cap">{p.imageNote}</p>}
+              {(shots[p.slug] || []).length > 1 && <div className="gallery">{shots[p.slug].map((im, i) => <button key={im} className={i === shot ? 'on' : ''} onClick={() => setShot(i)} aria-label={'Show screenshot ' + (i + 1)}><img src={im} alt="" loading="lazy" /></button>)}</div>}
+              {shots[p.slug]?.length > 0 && p.imageNote && <p className="cap">{p.imageNote}</p>}
               <p className="p-cat">{p.category}</p>
               <h3>{p.title}</h3>
               <p>{p.overview}</p>

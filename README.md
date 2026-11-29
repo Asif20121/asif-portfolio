@@ -16,16 +16,10 @@ Push to `main`, then set **Settings → Pages → Source: GitHub Actions**. `.gi
 ## Updating content
 Everything lives in `src/data.js`: skills, projects, experience, education, training and links.
 
-### Adding real screenshots
-Put images in `public/projects/<slug>/` and list the file names in that project's `images: []` array (first = card thumbnail, rest = gallery).
-Screenshots wanted:
-- `inventory-management/`: dashboard, product management, inventory list, stock management, reports/transaction history
-- `ecommerce/`: homepage, product listing, product details, cart, admin dashboard
-- `grocery-ecommerce/`: homepage, categories, product listing, cart/checkout
-- `background-remover/`: dashboard, genuine before/after
-- `document-intelligence/`: upload screen, extraction result, search
-- `seafood-erp/`: costing interface, product management
-- `news-portal/`, `azmost-it/`: homepage, admin (if any)
+### Adding real screenshots (drop-in)
+Copy real screenshots (png / jpg / webp, ideally under ~300 KB each) into `src/assets/projects/<slug>/` and rebuild. They appear automatically as the card thumbnail and the gallery in the project detail view, in file-name order (use `1-`, `2-`, `3-` prefixes). No code changes needed.
+Slugs: `inventory-management`, `ecommerce`, `grocery-ecommerce`, `background-remover`, `document-intelligence`, `seafood-erp`, `news-portal`, `azmost-it`.
+Optional caption: add `imageNote: '…'` to the project in `src/data.js`.
 
 ### Adding links / verified details
 Add `demo: 'https://…'` or `repo: 'https://…'` to a project and its button appears. Add `features: [...]`, `status`, or `stack` once verified against the code.
