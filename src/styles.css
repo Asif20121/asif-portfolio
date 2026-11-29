@@ -85,3 +85,25 @@ a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
  .hero-bg::after{background:linear-gradient(0deg,var(--bg) 10%,rgba(5,6,10,.7) 55%,rgba(5,6,10,.25))}.hero{align-items:flex-end}.orb{right:50%;transform:translateX(50%);top:12%}.scroll-hint{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(pointer:fine){body{cursor:none}a,button,input,textarea{cursor:none}}
+.headline{margin-top:22px;font-family:var(--hd);font-weight:600;font-size:clamp(1.15rem,2.4vw,1.7rem);line-height:1.3;max-width:640px}
+.hero-title{font-size:clamp(2.6rem,8.2vw,6.4rem)!important}
+.navcv{margin-left:6px;color:#fff!important}.links a.navcv{color:#fff}
+.facts{list-style:none;padding:0;display:grid;gap:8px;margin-bottom:18px;color:var(--tx)}.facts li{display:flex;gap:10px;align-items:center}.facts svg{color:var(--cy)}
+.sk-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}.sk-head h3{margin:0!important}.sk-ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(79,91,255,.16);color:#aab3ff;border:1px solid rgba(79,91,255,.3)}
+.skills{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.skill-card li{box-shadow:none!important}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:-20px 0 30px}.fbtn{font:inherit;font-size:.82rem;padding:9px 16px;border-radius:999px;border:1px solid var(--ln);background:var(--glass);color:var(--mu);cursor:pointer;transition:.2s}.fbtn:hover{color:var(--tx)}.fbtn.on{background:linear-gradient(135deg,var(--blue),var(--vio));color:#fff;border-color:transparent}
+.projects{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}.project-wrap{display:block}
+.thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#12163a,#0a0c18);border-bottom:1px solid var(--ln);overflow:hidden;display:grid;place-items:center}.thumb img{width:100%;height:100%;object-fit:cover}.thumb.big{border-radius:14px;border:1px solid var(--ln);margin-bottom:16px}
+.ph-tile{display:grid;justify-items:center;gap:8px;color:#8f9bff}.ph-tile span{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.p-cat{font-size:.7rem!important;letter-spacing:.14em;text-transform:uppercase;color:var(--cy)!important;margin:0 0 6px!important}
+.modal h4{font:700 .72rem var(--hd);letter-spacing:.16em;text-transform:uppercase;color:var(--cy);margin:18px 0 4px}.modal p{margin:0 0 8px}
+.callout{padding:12px 14px;border-radius:12px;border:1px solid rgba(154,107,255,.35);background:rgba(154,107,255,.08);font-size:.88rem}
+.feat{padding-left:18px;color:var(--mu);display:grid;gap:4px;font-size:.92rem}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}.gallery img{border-radius:10px;border:1px solid var(--ln)}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}.sub{font:700 1.3rem var(--hd);margin:56px 0 22px}
+.card{position:relative;height:100%;padding:24px;border-radius:var(--r);border:1px solid var(--ln);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));transition:border-color .3s,transform .3s}.card:hover{border-color:rgba(120,130,255,.4);transform:translateY(-4px)}
+.card .ci{color:var(--cy);margin-bottom:12px}.card h3{font:700 1.15rem var(--hd);margin:4px 0}.card .org{color:var(--mu);font-size:.92rem}.card .res{margin-top:10px;color:#c9cfff;font-weight:600;font-size:.9rem}
+.tl-item .tags{margin-top:12px}
+.contact{grid-template-columns:1.1fr .9fr;align-items:start}.contact .lead{font-size:clamp(1.1rem,2vw,1.35rem);color:var(--tx);margin-bottom:6px}
+.c-row span{display:grid;line-height:1.35}.c-row small{color:var(--mu);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}.c-row.static:hover{transform:none;border-color:var(--ln)}.c-links .c-row{margin-bottom:0}
+.footer strong{color:var(--tx)}.foot-r{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+@media(max-width:860px){.contact{grid-template-columns:1fr}.projects{grid-template-columns:1fr}.links a.navcv{justify-content:center;padding:12px}.filters{margin-top:-30px}}

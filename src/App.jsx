@@ -1,9 +1,12 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { AnimatePresence, motion, useScroll, useSpring, useMotionValue, useTransform } from 'framer-motion'
 import Lenis from 'lenis'
-import { Github, Linkedin, Mail, Download, ArrowUpRight, ArrowUp, X, ExternalLink, Menu } from 'lucide-react'
+import * as Icons from 'lucide-react'
+import { Github, Linkedin, Mail, Download, ArrowUpRight, ArrowUp, X, ExternalLink, Menu, MapPin, Briefcase, GraduationCap, Award } from 'lucide-react'
 import { Reveal, Magnetic, Cursor, Section } from './components/ui.jsx'
-import { EMAIL, GITHUB, LINKEDIN, base, skills, projects, experience } from './data.js'
+import { NAME, TITLE, EMAIL, GITHUB, LINKEDIN, LOCATION, CV, base, filters, skillGroups, projects, experience, education, training } from './data.js'
+
+const Ico = ({ name, size = 20 }) => { const C = Icons[name] || Icons.Code2; return <C size={size} aria-hidden /> }
 
 const Hero3D = lazy(() => import('./components/Hero3D.jsx'))
 
@@ -25,14 +28,17 @@ function Loader({ done }) {
   )
 }
 
+
 function Nav() {
   const [open, setOpen] = useState(false)
-  const links = ['about', 'skills', 'projects', 'experience', 'contact']
+  const links = ['about', 'skills', 'projects', 'experience', 'education', 'contact']
   return (
     <header className="nav">
-      <a href="#home" className="brand" aria-label="Home">ASIF<span>.</span></a>
+      <a href="#home" className="brand" aria-label={NAME + ' — home'}>ASIF<span>.</span></a>
       <nav className={open ? 'links open' : 'links'} aria-label="Primary">
+        <a href="#home" onClick={() => setOpen(false)}>Home</a>
         {links.map(l => <a key={l} href={'#' + l} onClick={() => setOpen(false)}>{l}</a>)}
+        <a href={CV} download className="btn primary sm navcv" onClick={() => setOpen(false)}><Download size={14} /> Download CV</a>
       </nav>
       <button className="burger" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open}>{open ? <X size={20} /> : <Menu size={20} />}</button>
     </header>
@@ -40,27 +46,28 @@ function Nav() {
 }
 
 function Hero({ show3D }) {
-  const name = 'ASIF MOSTOFA'
+  const lines = ['Asif Mostofa', 'Md. Nishat']
+  let n = 0
   return (
     <section id="home" className="hero">
       <div className="hero-bg" aria-hidden>{show3D ? <Suspense fallback={null}><Hero3D lite={window.innerWidth < 800} /></Suspense> : <div className="orb" />}</div>
       <div className="hero-copy">
-        <motion.p className="kicker" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>Dhaka, Bangladesh</motion.p>
-        <h1 className="hero-title" aria-label={name}>
-          {name.split(' ').map((w, wi) => (
-            <span key={wi} className="word">{[...w].map((c, i) => (
+        <motion.p className="kicker" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>{TITLE}</motion.p>
+        <h1 className="hero-title" aria-label={NAME}>
+          {lines.map((l, li) => (
+            <span key={li} className="word">{[...l].map((c, i) => (
               <motion.span key={i} className="char" aria-hidden initial={{ y: '110%', opacity: 0 }} animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.15 + (wi * 6 + i) * 0.045, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>{c}</motion.span>))}</span>
+                transition={{ delay: 0.15 + (n++) * 0.04, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>{c === ' ' ? '\u00a0' : c}</motion.span>))}</span>
           ))}
         </h1>
-        <motion.p className="roles" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }}>Software Engineer <b>|</b> Full Stack Developer <b>|</b> AI &amp; Automation Enthusiast</motion.p>
-        <motion.p className="tagline" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1 }}>“Building intelligent digital experiences through code, creativity, and innovation.”</motion.p>
-        <motion.div className="cta" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.25 }}>
-          <Magnetic href="#projects" className="btn primary">View My Work <ArrowUpRight size={16} /></Magnetic>
-          <Magnetic href={base + 'Asif_Mostofa_CV.pdf'} download className="btn ghost"><Download size={16} /> Download CV</Magnetic>
+        <motion.p className="headline" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }}>Building Smart Software Solutions for Real-World Business Challenges.</motion.p>
+        <motion.p className="tagline" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.05 }}>I develop modern web applications, ERP systems, e-commerce platforms, and AI-powered software solutions.</motion.p>
+        <motion.div className="cta" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2 }}>
+          <Magnetic href="#projects" className="btn primary">View My Projects <ArrowUpRight size={16} /></Magnetic>
+          <Magnetic href={CV} download className="btn ghost"><Download size={16} /> Download CV</Magnetic>
           <Magnetic href="#contact" className="btn ghost">Contact Me</Magnetic>
         </motion.div>
-        <motion.div className="socials" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5 }}>
+        <motion.div className="socials" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4 }}>
           <a href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={18} /></a>
           <a href={LINKEDIN} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={18} /></a>
           <a href={'mailto:' + EMAIL} aria-label="Email"><Mail size={18} /></a>
@@ -76,19 +83,25 @@ function About() {
   const rx = useTransform(y, [-1, 1], [8, -8]), ry = useTransform(x, [-1, 1], [-8, 8])
   const move = (e) => { const r = e.currentTarget.getBoundingClientRect(); x.set((e.clientX - r.left) / r.width * 2 - 1); y.set((e.clientY - r.top) / r.height * 2 - 1) }
   return (
-    <Section id="about" kicker="01 — About" title="Engineer with an eye for design.">
+    <Section id="about" kicker="01 — About" title="Building digital solutions that solve real business problems.">
       <div className="about">
         <Reveal className="portrait-wrap">
           <motion.div className="portrait" style={{ rotateX: rx, rotateY: ry }} onMouseMove={move} onMouseLeave={() => { x.set(0); y.set(0) }}>
-            <img src={base + 'profile.jpg'} alt="Portrait of Asif Mostofa" width="640" height="800" loading="lazy" />
+            <img src={base + 'profile/profile.jpg'} alt={'Portrait of ' + NAME} width="640" height="800" loading="lazy" />
             <span className="frame" aria-hidden />
           </motion.div>
         </Reveal>
         <div className="about-copy">
-          <Reveal><p className="lead">I’m a Software Engineer at TechKnowGram Limited, building full stack applications with Laravel, PHP, JavaScript and Python — and increasingly exploring where AI and automation can make software smarter.</p></Reveal>
-          <Reveal delay={0.1}><p>I hold a BSc in Computer Science &amp; Engineering from American International University–Bangladesh (AIUB), and began my career with a data management internship at Janata Bank PLC before joining TechKnowGram in September 2022. My work spans inventory systems, e-commerce, news portals and AI-based image and video tools.</p></Reveal>
+          <Reveal><p className="lead">I am a Software Engineer with professional experience in software development, full-stack web development, ERP applications, database management, and digital marketing.</p></Reveal>
+          <Reveal delay={0.08}><p>I have developed business-oriented software, including inventory management systems, e-commerce websites, content management systems, seafood costing applications, and AI-powered applications. My technical interests include Laravel development, PHP, JavaScript, Python, API integration, database-driven applications, and AI-powered automation.</p></Reveal>
+          <Reveal delay={0.14}><p>I enjoy building practical software that helps businesses improve their operations, manage information, automate workflows, and provide better digital experiences.</p></Reveal>
           <Reveal delay={0.2}>
-            <div className="chips">{['Artificial Intelligence', 'Machine Learning', 'Data Science', 'Automation', 'Full Stack Development'].map(t => <span key={t} className="chip" data-hover>{t}</span>)}</div>
+            <ul className="facts">
+              <li><Briefcase size={16} /> Software Engineer, TechKnowGram Limited</li>
+              <li><GraduationCap size={16} /> BSc in CSE, AIUB (2022)</li>
+              <li><MapPin size={16} /> {LOCATION}</li>
+            </ul>
+            <div className="chips">{['Full Stack Development', 'ERP Software', 'Inventory Systems', 'E-commerce', 'AI Integration', 'Business Automation'].map(t => <span key={t} className="chip">{t}</span>)}</div>
           </Reveal>
         </div>
       </div>
@@ -101,7 +114,7 @@ function TiltCard({ children, className = '' }) {
     if (!window.matchMedia('(pointer:fine)').matches) return
     const el = e.currentTarget, r = el.getBoundingClientRect()
     const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5
-    el.style.transform = `perspective(800px) rotateY(${px * 10}deg) rotateX(${-py * 10}deg) translateZ(0)`
+    el.style.transform = `perspective(900px) rotateY(${px * 6}deg) rotateX(${-py * 6}deg)`
     el.style.setProperty('--mx', px * 100 + 50 + '%'); el.style.setProperty('--my', py * 100 + 50 + '%')
   }
   return <div className={className} onMouseMove={onMove} onMouseLeave={e => (e.currentTarget.style.transform = '')}>{children}</div>
@@ -109,67 +122,92 @@ function TiltCard({ children, className = '' }) {
 
 function Skills() {
   return (
-    <Section id="skills" kicker="02 — Stack" title="Tools I work with.">
+    <Section id="skills" kicker="02 — Skills" title="Technologies I work with.">
       <div className="skills">
-        {skills.map((g, gi) => (
-          <Reveal key={g.cat} delay={gi * 0.08}>
+        {skillGroups.map((g, i) => (
+          <Reveal key={g.cat} delay={(i % 4) * 0.06}>
             <TiltCard className="skill-card">
-              <h3>{g.cat}</h3>
-              <ul>{g.items.map((s, i) => <motion.li key={s} animate={{ y: [0, -4, 0] }} transition={{ duration: 3 + i * 0.4, repeat: Infinity, ease: 'easeInOut', delay: i * 0.2 }}>{s}</motion.li>)}</ul>
+              <div className="sk-head"><span className="sk-ico"><Ico name={g.icon} /></span><h3>{g.cat}</h3></div>
+              <ul>{g.items.map(s => <li key={s}>{s}</li>)}</ul>
             </TiltCard>
           </Reveal>
         ))}
       </div>
+      <p className="note">Technologies listed reflect professional or project use. No proficiency percentages are claimed.</p>
     </Section>
   )
 }
 
-function Visual({ v }) {
+function Thumb({ p, big }) {
+  const img = p.images?.[0]
   return (
-    <div className={'visual v-' + v} aria-hidden>
-      <div className="win"><i /><i /><i /><em>concept visual</em></div>
-      {v === 'bg' && <div className="vb"><div className="ph a" /><div className="arrow">→</div><div className="ph b" /></div>}
-      {v === 'doc' && <div className="vb col"><div className="line w80" /><div className="line w60" /><div className="line w90" /><div className="tagrow"><b>Invoice #</b><b>Total</b><b>Date</b></div></div>}
-      {v === 'erp' && <div className="vb bars">{[40, 70, 55, 90, 65, 80].map((h, i) => <span key={i} style={{ height: h + '%' }} />)}</div>}
-      {v === 'web' && <div className="vb col"><div className="line w60 big" /><div className="line w90" /><div className="btnfake" /></div>}
+    <div className={'thumb' + (big ? ' big' : '')}>
+      {img ? <img src={`${base}projects/${p.slug}/${img}`} alt={p.title + ' screenshot'} loading="lazy" /> :
+        <div className="ph-tile" aria-hidden><Ico name={p.icon} size={big ? 44 : 38} /><span>Screenshot coming soon</span></div>}
     </div>
   )
 }
 
+function Links({ p }) {
+  return <>
+    {p.demo && <a className="btn primary sm" href={p.demo} target="_blank" rel="noreferrer"><ExternalLink size={14} /> Live Demo</a>}
+    {p.repo && <a className="btn ghost sm" href={p.repo} target="_blank" rel="noreferrer"><Github size={14} /> GitHub</a>}
+  </>
+}
+
 function Projects() {
+  const [filter, setFilter] = useState('all')
   const [open, setOpen] = useState(null)
-  const p = projects.find(x => x.id === open)
   useEffect(() => {
-    const k = (e) => e.key === 'Escape' && setOpen(null)
-    window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k)
+    const sync = () => { const h = location.hash; setOpen(h.startsWith('#project-') ? h.slice(9) : null) }
+    sync(); window.addEventListener('hashchange', sync)
+    const k = (e) => e.key === 'Escape' && close()
+    window.addEventListener('keydown', k)
+    return () => { window.removeEventListener('hashchange', sync); window.removeEventListener('keydown', k) }
   }, [])
-  const links = (pr) => <>{pr.demo && <a className="btn primary sm" href={pr.demo} target="_blank" rel="noreferrer"><ExternalLink size={14} /> Live Demo</a>}{pr.repo && <a className="btn ghost sm" href={pr.repo} target="_blank" rel="noreferrer"><Github size={14} /> GitHub</a>}</>
+  const close = () => { history.replaceState(null, '', location.pathname + location.search + '#projects'); setOpen(null) }
+  const show = projects.filter(p => filter === 'all' || p.cats.includes(filter))
+  const p = projects.find(x => x.id === open)
   return (
-    <Section id="projects" kicker="03 — Work" title="Selected projects.">
-      <div className="projects">
-        {projects.map((pr, i) => (
-          <Reveal key={pr.id} delay={i * 0.07}>
-            <TiltCard className="project">
-              <Visual v={pr.variant} />
-              <div className="p-body">
-                <h3>{pr.title}</h3><p>{pr.short}</p>
-                <div className="tags">{pr.stack.map(s => <span key={s}>{s}</span>)}</div>
-                <div className="p-actions"><button className="btn ghost sm" onClick={() => setOpen(pr.id)}>View Project <ArrowUpRight size={14} /></button>{links(pr)}</div>
-              </div>
-            </TiltCard>
-          </Reveal>
-        ))}
+    <Section id="projects" kicker="03 — Projects" title="Featured projects.">
+      <div className="filters" role="group" aria-label="Filter projects">
+        {filters.map(([k, label]) => <button key={k} className={'fbtn' + (filter === k ? ' on' : '')} aria-pressed={filter === k} onClick={() => setFilter(k)}>{label}</button>)}
       </div>
-      <p className="note">Visuals are illustrative concepts, not real screenshots. Demo and repository links appear on a project once available.</p>
+      <motion.div layout className="projects">
+        <AnimatePresence mode="popLayout">
+          {show.map(pr => (
+            <motion.article layout key={pr.id} className="project-wrap" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.35 }}>
+              <TiltCard className="project">
+                <Thumb p={pr} />
+                <div className="p-body">
+                  <p className="p-cat">{pr.category}</p>
+                  <h3>{pr.title}</h3><p>{pr.short}</p>
+                  {pr.stack.length > 0 && <div className="tags">{pr.stack.slice(0, 5).map(s => <span key={s}>{s}</span>)}</div>}
+                  <div className="p-actions"><a className="btn ghost sm" href={'#project-' + pr.id}>View Details <ArrowUpRight size={14} /></a><Links p={pr} /></div>
+                </div>
+              </TiltCard>
+            </motion.article>
+          ))}
+        </AnimatePresence>
+      </motion.div>
+      <p className="note">Real screenshots will replace the placeholders as they are added. Demo and repository links are shown only where available.</p>
       <AnimatePresence>
         {p && (
-          <motion.div className="modal-bg" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(null)}>
-            <motion.div className="modal" role="dialog" aria-modal="true" aria-label={p.title} initial={{ y: 40, scale: 0.96 }} animate={{ y: 0, scale: 1 }} exit={{ y: 20, opacity: 0 }} onClick={e => e.stopPropagation()}>
-              <button className="close" onClick={() => setOpen(null)} aria-label="Close"><X size={18} /></button>
-              <Visual v={p.variant} />
-              <h3>{p.title}</h3><p>{p.long}</p>
-              <div className="tags">{p.stack.map(s => <span key={s}>{s}</span>)}</div>
-              <div className="p-actions">{links(p)}{!p.demo && !p.repo && <span className="muted">Demo &amp; repository links coming soon.</span>}</div>
+          <motion.div className="modal-bg" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={close}>
+            <motion.div className="modal" role="dialog" aria-modal="true" aria-label={p.title} initial={{ y: 40, scale: 0.97 }} animate={{ y: 0, scale: 1 }} exit={{ y: 20, opacity: 0 }} onClick={e => e.stopPropagation()}>
+              <button className="close" onClick={close} aria-label="Close"><X size={18} /></button>
+              <Thumb p={p} big />
+              {p.images.length > 1 && <div className="gallery">{p.images.slice(1).map(im => <img key={im} src={`${base}projects/${p.slug}/${im}`} alt={p.title + ' screenshot'} loading="lazy" />)}</div>}
+              <p className="p-cat">{p.category}</p>
+              <h3>{p.title}</h3>
+              <p>{p.overview}</p>
+              {p.note && <p className="callout">{p.note}</p>}
+              {p.problem && <><h4>Problem</h4><p>{p.problem}</p></>}
+              {p.solution && <><h4>Solution</h4><p>{p.solution}</p></>}
+              {p.features && <><h4>Features</h4><ul className="feat">{p.features.map(f => <li key={f}>{f}</li>)}</ul></>}
+              {p.stack.length > 0 && <><h4>Technology</h4><div className="tags">{p.stack.map(s => <span key={s}>{s}</span>)}</div></>}
+              {p.status && <><h4>Status</h4><p>{p.status}</p></>}
+              <div className="p-actions"><Links p={p} /></div>
             </motion.div>
           </motion.div>
         )}
@@ -180,12 +218,35 @@ function Projects() {
 
 function Experience() {
   return (
-    <Section id="experience" kicker="04 — Journey" title="Experience & education.">
+    <Section id="experience" kicker="04 — Experience" title="Professional experience.">
       <div className="timeline">
         <motion.span className="tl-line" initial={{ scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true }} transition={{ duration: 1.4, ease: 'easeOut' }} aria-hidden />
         {experience.map((e, i) => (
-          <Reveal key={e.title} delay={i * 0.1} className="tl-item">
+          <Reveal key={e.title + e.when} delay={i * 0.1} className="tl-item">
             <span className="dot" aria-hidden /><p className="when">{e.when}</p><h3>{e.title}</h3><p className="org">{e.org}</p><p>{e.text}</p>
+            <div className="tags">{e.tags.map(t => <span key={t}>{t}</span>)}</div>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+function Education() {
+  return (
+    <Section id="education" kicker="05 — Education" title="Education & training.">
+      <div className="edu">
+        {education.map((e, i) => (
+          <Reveal key={e.degree} delay={i * 0.08}>
+            <div className="card"><GraduationCap size={20} className="ci" aria-hidden /><p className="when">{e.year}</p><h3>{e.degree}</h3><p className="org">{e.school}</p><p className="res">{e.result}{e.extra ? ' · ' + e.extra : ''}</p></div>
+          </Reveal>
+        ))}
+      </div>
+      <h3 className="sub">Training & professional qualification</h3>
+      <div className="edu">
+        {training.map((t, i) => (
+          <Reveal key={t.title} delay={i * 0.08}>
+            <div className="card"><Award size={20} className="ci" aria-hidden /><p className="when">{t.meta}</p><h3>{t.title}</h3><p className="org">{t.org}</p></div>
           </Reveal>
         ))}
       </div>
@@ -194,30 +255,18 @@ function Experience() {
 }
 
 function Contact() {
-  const [f, setF] = useState({ name: '', email: '', message: '' })
-  const submit = (e) => {
-    e.preventDefault()
-    const body = `${f.message}\n\n— ${f.name} (${f.email})`
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Portfolio enquiry from ' + f.name)}&body=${encodeURIComponent(body)}`
-  }
-  const on = (k) => (e) => setF({ ...f, [k]: e.target.value })
+  const rows = [
+    [Mail, 'Email', EMAIL, 'mailto:' + EMAIL], [Linkedin, 'LinkedIn', 'Asif Mostofa Md. Nishat', LINKEDIN], [Github, 'GitHub', 'github.com/Asif20121', GITHUB]
+  ]
   return (
-    <Section id="contact" kicker="05 — Contact" title="Have an idea? Let’s build something extraordinary.">
+    <Section id="contact" kicker="06 — Contact" title="Let’s build something useful together.">
       <div className="contact">
-        <Reveal className="c-links">
-          <p>Open to software engineering roles and interesting projects. The form below opens your email app with the message ready to send.</p>
-          <a href={'mailto:' + EMAIL} className="c-row"><Mail size={18} /> {EMAIL}</a>
-          <a href={GITHUB} target="_blank" rel="noreferrer" className="c-row"><Github size={18} /> github.com/Asif20121</a>
-          <a href={LINKEDIN} target="_blank" rel="noreferrer" className="c-row"><Linkedin size={18} /> LinkedIn</a>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <form className="form" onSubmit={submit}>
-            <label>Name<input required value={f.name} onChange={on('name')} autoComplete="name" /></label>
-            <label>Email<input required type="email" value={f.email} onChange={on('email')} autoComplete="email" /></label>
-            <label>Message<textarea required rows="5" value={f.message} onChange={on('message')} /></label>
-            <button className="btn primary" type="submit">Send Message <ArrowUpRight size={16} /></button>
-          </form>
-        </Reveal>
+        <Reveal><p className="lead">Open to software engineering opportunities and projects involving web applications, ERP and business software, e-commerce, and AI-powered automation.</p>
+          <div className="cta"><Magnetic href={'mailto:' + EMAIL} className="btn primary"><Mail size={16} /> Email Me</Magnetic><Magnetic href={CV} download className="btn ghost"><Download size={16} /> Download CV</Magnetic></div></Reveal>
+        <div className="c-links">
+          {rows.map(([I, l, v, h], i) => <Reveal key={l} delay={i * 0.08}><a href={h} {...(h.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})} className="c-row"><I size={18} /><span><small>{l}</small>{v}</span></a></Reveal>)}
+          <Reveal delay={0.24}><div className="c-row static"><MapPin size={18} /><span><small>Location</small>{LOCATION}</span></div></Reveal>
+        </div>
       </div>
     </Section>
   )
@@ -226,13 +275,13 @@ function Contact() {
 function Footer() {
   return (
     <footer className="footer">
-      <span>© {new Date().getFullYear()} Asif Mostofa</span>
+      <div><strong>{NAME}</strong><br /><span>{TITLE}</span></div>
       <div className="socials">
         <a href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={16} /></a>
         <a href={LINKEDIN} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={16} /></a>
         <a href={'mailto:' + EMAIL} aria-label="Email"><Mail size={16} /></a>
       </div>
-      <a href="#home" className="totop">Back to top <ArrowUp size={14} /></a>
+      <div className="foot-r"><span>© {new Date().getFullYear()} {NAME}</span><a href="#home" className="totop">Back to top <ArrowUp size={14} /></a></div>
     </footer>
   )
 }
@@ -258,7 +307,7 @@ export default function App() {
       <Nav />
       <main>
         <Hero show3D={show3D} />
-        <About /><Skills /><Projects /><Experience /><Contact />
+        <About /><Skills /><Projects /><Experience /><Education /><Contact />
       </main>
       <Footer />
     </>
