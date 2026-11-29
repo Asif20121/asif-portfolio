@@ -4,6 +4,7 @@ import Lenis from 'lenis'
 import * as Icons from 'lucide-react'
 import { Github, Linkedin, Mail, Download, ArrowUpRight, ArrowUp, X, ExternalLink, Menu, MapPin, Briefcase, GraduationCap, Award } from 'lucide-react'
 import { Reveal, Magnetic, Cursor, Section } from './components/ui.jsx'
+import { TypeRoles, Terminal, Marquee, OrbitRing, Counter } from './components/fx.jsx'
 import { NAME, TITLE, EMAIL, GITHUB, LINKEDIN, LOCATION, CV, base, filters, skillGroups, projects, experience, education, training } from './data.js'
 
 const Ico = ({ name, size = 20 }) => { const C = Icons[name] || Icons.Code2; return <C size={size} aria-hidden /> }
@@ -49,7 +50,8 @@ function Hero({ show3D }) {
   const lines = ['Asif Mostofa', 'Md. Nishat']
   let n = 0
   return (
-    <section id="home" className="hero">
+    <section id="home" className="hero" onMouseMove={e => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--sx", e.clientX - r.left + "px"); e.currentTarget.style.setProperty("--sy", e.clientY - r.top + "px") }}>
+      <div className="floor" aria-hidden />
       <div className="hero-bg" aria-hidden>{show3D ? <Suspense fallback={null}><Hero3D lite={window.innerWidth < 800} /></Suspense> : <div className="orb" />}</div>
       <div className="hero-copy">
         <motion.p className="kicker" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>{TITLE}</motion.p>
@@ -61,6 +63,7 @@ function Hero({ show3D }) {
           ))}
         </h1>
         <motion.p className="headline" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }}>Building Smart Software Solutions for Real-World Business Challenges.</motion.p>
+        <motion.p className="roleline" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }}><span>I build</span> <TypeRoles roles={['Laravel applications', 'ERP & inventory software', 'e-commerce platforms', 'AI-powered automation']} /></motion.p>
         <motion.p className="tagline" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.05 }}>I develop modern web applications, ERP systems, e-commerce platforms, and AI-powered software solutions.</motion.p>
         <motion.div className="cta" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2 }}>
           <Magnetic href="#projects" className="btn primary">View My Projects <ArrowUpRight size={16} /></Magnetic>
@@ -73,6 +76,7 @@ function Hero({ show3D }) {
           <a href={'mailto:' + EMAIL} aria-label="Email"><Mail size={18} /></a>
         </motion.div>
       </div>
+      <motion.div className="term-wrap" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.6, duration: 0.8 }}><Terminal /></motion.div>
       <div className="scroll-hint" aria-hidden><i /></div>
     </section>
   )
@@ -87,8 +91,9 @@ function About() {
       <div className="about">
         <Reveal className="portrait-wrap">
           <motion.div className="portrait" style={{ rotateX: rx, rotateY: ry }} onMouseMove={move} onMouseLeave={() => { x.set(0); y.set(0) }}>
-            <img src={base + 'profile/profile.jpg'} alt={'Portrait of ' + NAME} width="640" height="800" loading="lazy" />
+            <img src={base + 'profile/profile.jpg'} srcSet={`${base}profile/profile-480.jpg 480w, ${base}profile/profile.jpg 800w`} sizes="(max-width: 860px) 300px, 380px" alt={'Portrait of ' + NAME} width="800" height="1000" loading="lazy" decoding="async" />
             <span className="frame" aria-hidden />
+            {["Laravel", "AI", "ERP"].map((t, i) => <span key={t} className={"badge b" + i} aria-hidden>{t}</span>)}
           </motion.div>
         </Reveal>
         <div className="about-copy">
@@ -96,6 +101,7 @@ function About() {
           <Reveal delay={0.08}><p>I have developed business-oriented software, including inventory management systems, e-commerce websites, content management systems, seafood costing applications, and AI-powered applications. My technical interests include Laravel development, PHP, JavaScript, Python, API integration, database-driven applications, and AI-powered automation.</p></Reveal>
           <Reveal delay={0.14}><p>I enjoy building practical software that helps businesses improve their operations, manage information, automate workflows, and provide better digital experiences.</p></Reveal>
           <Reveal delay={0.2}>
+            <div className="stats"><Counter to={Math.floor((Date.now() - new Date('2022-09-01')) / 31557600000)} suffix="+" label="Years in software" /><Counter to={projects.length} label="Featured projects" /><Counter to={projects.filter(p => p.cats.includes('ai')).length} label="AI-powered projects" /></div>
             <ul className="facts">
               <li><Briefcase size={16} /> Software Engineer, TechKnowGram Limited</li>
               <li><GraduationCap size={16} /> BSc in CSE, AIUB (2022)</li>
@@ -123,6 +129,7 @@ function TiltCard({ children, className = '' }) {
 function Skills() {
   return (
     <Section id="skills" kicker="02 — Skills" title="Technologies I work with.">
+      <OrbitRing items={['PHP', 'Laravel', 'JavaScript', 'Python', 'React', 'Vue.js', 'Flask', 'Node.js', 'MySQL', 'SQLite', 'REST API', 'Express.js']} />
       <div className="skills">
         {skillGroups.map((g, i) => (
           <Reveal key={g.cat} delay={(i % 4) * 0.06}>
@@ -307,6 +314,7 @@ export default function App() {
       <Nav />
       <main>
         <Hero show3D={show3D} />
+        <Marquee items={["Laravel", "ERP Software", "Inventory Management", "E-commerce", "AI Integration", "Automation", "REST API", "Python"]} />
         <About /><Skills /><Projects /><Experience /><Education /><Contact />
       </main>
       <Footer />
