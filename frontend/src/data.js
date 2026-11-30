@@ -95,3 +95,19 @@ export const training = [
   { title: 'Digital Marketing Course', org: 'Creative IT · Uttara, Dhaka', meta: '2022 · 6 months' },
   { title: 'Professional Qualification: CSE', org: 'American International University–Bangladesh', meta: '26 Sep 2018 — 17 Jul 2022' }
 ]
+
+// Static fallback copy for profile/about (same text the backend is seeded with). Used when the API is not configured or unreachable.
+export const staticProfile = {
+  headline: 'Building Smart Software Solutions for Real-World Business Challenges.',
+  tagline: 'I develop modern web applications, ERP systems, e-commerce platforms, and AI-powered software solutions.',
+  avatar_url: ''
+}
+export const staticAbout = {
+  heading: 'Building digital solutions that solve real business problems.',
+  lead: 'I am a Software Engineer with professional experience in software development, full-stack web development, ERP applications, database management, and digital marketing.',
+  paragraphs: [
+    'I have developed business-oriented software, including inventory management systems, e-commerce websites, content management systems, seafood costing applications, and AI-powered applications. My technical interests include Laravel development, PHP, JavaScript, Python, API integration, database-driven applications, and AI-powered automation.',
+    'I enjoy building practical software that helps businesses improve their operations, manage information, automate workflows, and provide better digital experiences.'
+  ],
+  interests: ['Full Stack Development', 'ERP Software', 'Inventory Systems', 'E-commerce', 'AI Integration', 'Business Automation']
+}

@@ -1,0 +1,488 @@
+{
+ "profile": {
+  "full_name": "Asif Mostofa Md. Nishat",
+  "title": "Software Engineer | Full Stack Developer",
+  "headline": "Building Smart Software Solutions for Real-World Business Challenges.",
+  "tagline": "I develop modern web applications, ERP systems, e-commerce platforms, and AI-powered software solutions.",
+  "bio": "Software Engineer with professional experience in software development, full-stack web development, ERP applications, database management, and digital marketing.",
+  "location": "Mirpur, Dhaka, Bangladesh",
+  "email": "asif.mostofa2014@gmail.com",
+  "phone": "",
+  "show_phone": false,
+  "avatar_url": ""
+ },
+ "about": {
+  "heading": "Building digital solutions that solve real business problems.",
+  "lead": "I am a Software Engineer with professional experience in software development, full-stack web development, ERP applications, database management, and digital marketing.",
+  "paragraphs": [
+   "I have developed business-oriented software, including inventory management systems, e-commerce websites, content management systems, seafood costing applications, and AI-powered applications. My technical interests include Laravel development, PHP, JavaScript, Python, API integration, database-driven applications, and AI-powered automation.",
+   "I enjoy building practical software that helps businesses improve their operations, manage information, automate workflows, and provide better digital experiences."
+  ],
+  "interests": [
+   "Full Stack Development",
+   "ERP Software",
+   "Inventory Systems",
+   "E-commerce",
+   "AI Integration",
+   "Business Automation"
+  ]
+ },
+ "social_links": [
+  {
+   "platform": "GitHub",
+   "url": "https://github.com/Asif20121",
+   "position": 0
+  },
+  {
+   "platform": "LinkedIn",
+   "url": "https://www.linkedin.com/in/asif-mostofa-md-nishat-457189353",
+   "position": 1
+  }
+ ],
+ "skill_categories": [
+  {
+   "name": "Programming Languages",
+   "icon": "Code2",
+   "position": 0,
+   "skills": [
+    "PHP",
+    "JavaScript",
+    "Python",
+    "C++",
+    "C#"
+   ]
+  },
+  {
+   "name": "Frameworks & Libraries",
+   "icon": "Layers",
+   "position": 1,
+   "skills": [
+    "Laravel",
+    "Vue.js",
+    "Flask",
+    ".NET",
+    ".NET Core"
+   ]
+  },
+  {
+   "name": "Frontend Development",
+   "icon": "Monitor",
+   "position": 2,
+   "skills": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Vue.js",
+    "React (project experience)",
+    "Responsive Web Design"
+   ]
+  },
+  {
+   "name": "Backend Development",
+   "icon": "Server",
+   "position": 3,
+   "skills": [
+    "PHP",
+    "Laravel",
+    "Python",
+    "Flask",
+    "Node.js",
+    "Express.js",
+    "REST API",
+    "Web API"
+   ]
+  },
+  {
+   "name": "Database Management",
+   "icon": "Database",
+   "position": 4,
+   "skills": [
+    "MySQL",
+    "SQLite",
+    "Database Design",
+    "Data Management"
+   ]
+  },
+  {
+   "name": "ERP & Business Software",
+   "icon": "Boxes",
+   "position": 5,
+   "skills": [
+    "ERP Development",
+    "ERP Implementation",
+    "ERP Software",
+    "Inventory Management",
+    "Stock Management",
+    "Business Applications"
+   ]
+  },
+  {
+   "name": "AI & Automation",
+   "icon": "Bot",
+   "position": 6,
+   "skills": [
+    "AI Development",
+    "AI Integration",
+    "AI Image Processing",
+    "Background Removal",
+    "Document Processing",
+    "Automation"
+   ]
+  },
+  {
+   "name": "IT Support & Networking",
+   "icon": "Network",
+   "position": 7,
+   "skills": [
+    "CCTV",
+    "CCTV Maintenance",
+    "Cisco"
+   ]
+  }
+ ],
+ "experience": [
+  {
+   "title": "Software Engineer",
+   "organization": "TechKnowGram Limited",
+   "location": "Dhanmondi, Dhaka",
+   "start_date": "2022-09-01",
+   "end_date": null,
+   "is_current": true,
+   "description": "Software engineering and digital marketing responsibilities (CMO-related). Work covers software and application development, website development and business software solutions, alongside digital marketing.",
+   "tags": [
+    "Software Development",
+    "Digital Marketing"
+   ],
+   "position": 0
+  },
+  {
+   "title": "Intern",
+   "organization": "Janata Bank Limited",
+   "location": "",
+   "start_date": "2022-01-16",
+   "end_date": "2022-05-15",
+   "is_current": false,
+   "description": "Four-month internship in data management, supporting data analysis and database-related work.",
+   "tags": [
+    "Data Management",
+    "Database"
+   ],
+   "position": 1
+  }
+ ],
+ "education": [
+  {
+   "degree": "BSc in Computer Science & Engineering",
+   "institution": "American International University–Bangladesh (AIUB)",
+   "result": "CGPA 3.07 / 4.00",
+   "year": "2022",
+   "details": "4-year programme",
+   "position": 0
+  },
+  {
+   "degree": "Higher Secondary Certificate (HSC) — Science",
+   "institution": "Cambrian School and College",
+   "result": "GPA 3.33 / 5.00",
+   "year": "2018",
+   "details": "",
+   "position": 1
+  },
+  {
+   "degree": "Secondary School Certificate (SSC) — Science",
+   "institution": "B.C.S.I.R. High School",
+   "result": "GPA 4.06 / 5.00",
+   "year": "2015",
+   "details": "",
+   "position": 2
+  }
+ ],
+ "certifications": [
+  {
+   "title": "Website Design — E-commerce Website",
+   "issuer": "Creative IT",
+   "location": "Uttara, Dhaka",
+   "kind": "training",
+   "issued_label": "2023 · 4 months",
+   "position": 0
+  },
+  {
+   "title": "Digital Marketing Course",
+   "issuer": "Creative IT",
+   "location": "Uttara, Dhaka",
+   "kind": "training",
+   "issued_label": "2022 · 6 months",
+   "position": 1
+  },
+  {
+   "title": "Professional Qualification: CSE",
+   "issuer": "American International University–Bangladesh",
+   "location": "",
+   "kind": "qualification",
+   "issued_label": "26 Sep 2018 — 17 Jul 2022",
+   "position": 2
+  }
+ ],
+ "project_categories": [
+  {
+   "key": "erp",
+   "label": "ERP & Business Software",
+   "position": 1
+  },
+  {
+   "key": "inventory",
+   "label": "Inventory Management",
+   "position": 2
+  },
+  {
+   "key": "web",
+   "label": "E-commerce & Web Applications",
+   "position": 3
+  },
+  {
+   "key": "ai",
+   "label": "AI & Automation",
+   "position": 4
+  },
+  {
+   "key": "site",
+   "label": "Business Websites",
+   "position": 5
+  }
+ ],
+ "projects": [
+  {
+   "slug": "inventory-management",
+   "title": "Laravel Inventory Management Software",
+   "category_label": "ERP / Inventory / Business Software",
+   "icon": "Package",
+   "short": "A Laravel-based stock and product management system for centralised business inventory.",
+   "overview": "A Laravel-based inventory management application designed to help businesses manage products and stock through a centralised system.",
+   "problem": "",
+   "solution": "",
+   "status": "",
+   "note": "",
+   "features": [],
+   "repo_url": "",
+   "demo_url": "",
+   "is_mock": true,
+   "image_note": "",
+   "is_published": true,
+   "is_featured": true,
+   "position": 0,
+   "category_keys": [
+    "erp",
+    "inventory"
+   ],
+   "technologies": [
+    "PHP",
+    "Laravel"
+   ]
+  },
+  {
+   "slug": "ecommerce",
+   "title": "E-commerce Website",
+   "category_label": "E-commerce / Web Application",
+   "icon": "ShoppingCart",
+   "short": "An online shopping and order management platform built with Laravel.",
+   "overview": "An online shopping website providing customers with a digital shopping experience and supporting order management.",
+   "problem": "",
+   "solution": "",
+   "status": "",
+   "note": "",
+   "features": [],
+   "repo_url": "",
+   "demo_url": "",
+   "is_mock": true,
+   "image_note": "",
+   "is_published": true,
+   "is_featured": true,
+   "position": 1,
+   "category_keys": [
+    "web"
+   ],
+   "technologies": [
+    "PHP",
+    "Laravel"
+   ]
+  },
+  {
+   "slug": "grocery-ecommerce",
+   "title": "Grocery E-commerce Website",
+   "category_label": "Online Grocery / E-commerce",
+   "icon": "ShoppingBasket",
+   "short": "An independent online-grocery project inspired by the grocery shopping experience of Chaldal.",
+   "overview": "An independent grocery e-commerce project that explores how an online grocery business can organise products and categories and give customers a convenient shopping experience.",
+   "problem": "",
+   "solution": "",
+   "status": "",
+   "note": "Independent project inspired by Chaldal’s shopping experience. It is not an official Chaldal product and has no affiliation with Chaldal.",
+   "features": [],
+   "repo_url": "",
+   "demo_url": "",
+   "is_mock": true,
+   "image_note": "",
+   "is_published": true,
+   "is_featured": true,
+   "position": 2,
+   "category_keys": [
+    "web"
+   ],
+   "technologies": []
+  },
+  {
+   "slug": "background-remover",
+   "title": "AI Background Remover (BGR)",
+   "category_label": "Artificial Intelligence / Image Processing",
+   "icon": "Sparkles",
+   "short": "A Python-based application for removing image and video backgrounds with AI models.",
+   "overview": "An AI-powered application for removing image and video backgrounds using machine-learning-based processing.",
+   "problem": "Manually cutting subjects out of images and video is slow and repetitive.",
+   "solution": "An AI-based pipeline that removes the background automatically, with a React front end and a Flask back end.",
+   "status": "",
+   "note": "",
+   "features": [],
+   "repo_url": "",
+   "demo_url": "",
+   "is_mock": true,
+   "image_note": "",
+   "is_published": true,
+   "is_featured": false,
+   "position": 3,
+   "category_keys": [
+    "ai"
+   ],
+   "technologies": [
+    "Python",
+    "Flask",
+    "React",
+    "rembg",
+    "MODNet"
+   ]
+  },
+  {
+   "slug": "document-intelligence",
+   "title": "AI-Powered Document Intelligence System",
+   "category_label": "AI / Document Processing / Automation",
+   "icon": "ScanText",
+   "short": "Upload invoices in PDF, image or spreadsheet form, extract the data, verify it and search it.",
+   "overview": "An AI-powered system that processes business documents (PDF, JPG, PNG, TIFF, XLSX, XLS, CSV), extracts invoice data, validates and cross-verifies it, and makes it searchable.",
+   "problem": "Business documents arrive in many formats and need accurate, checkable data extraction.",
+   "solution": "A pipeline of text-layer parsing and OCR, LLM-assisted extraction with a regex fallback, a grounding check that discards values not found in the source text, rule-based validation, cross-document verification and searchable indexing.",
+   "status": "Working prototype. Accuracy has been evaluated on synthetic data only; per-user authentication is not implemented.",
+   "note": "",
+   "features": [
+    "Multi-format upload: PDF, JPG, PNG, TIFF, XLSX, XLS, CSV",
+    "OCR (Tesseract, OpenCV pre-processing) only for pages without a text layer",
+    "Structured invoice extraction with source-text grounding",
+    "Validation and cross-document verification",
+    "Keyword and embedding-based search",
+    "REST API with FastAPI, background jobs with Celery and Redis",
+    "Automated test suite (76 tests in the repository’s recorded results)"
+   ],
+   "repo_url": "https://github.com/Asif20121/document-intelligence",
+   "demo_url": "",
+   "is_mock": false,
+   "image_note": "Screenshots are from the running application, captured locally with the repository’s synthetic test invoices (no real business data).",
+   "is_published": true,
+   "is_featured": false,
+   "position": 4,
+   "category_keys": [
+    "ai"
+   ],
+   "technologies": [
+    "Python",
+    "FastAPI",
+    "Celery",
+    "Redis",
+    "Tesseract OCR",
+    "OpenCV",
+    "pandas",
+    "Next.js"
+   ]
+  },
+  {
+   "slug": "seafood-erp",
+   "title": "Seafood ERP & Costing System",
+   "category_label": "ERP / Seafood Industry / Automation",
+   "icon": "Factory",
+   "short": "An automated seafood costing and pricing system for business operations.",
+   "overview": "A business application that automates seafood product costing and supports pricing decisions.",
+   "problem": "Seafood costing and pricing involve repetitive calculations that are error-prone when done by hand.",
+   "solution": "An application that automates the costing and pricing calculations.",
+   "status": "A migration to Python/Flask is planned and is not part of the current implementation.",
+   "note": "",
+   "features": [],
+   "repo_url": "",
+   "demo_url": "",
+   "is_mock": true,
+   "image_note": "",
+   "is_published": true,
+   "is_featured": false,
+   "position": 5,
+   "category_keys": [
+    "erp"
+   ],
+   "technologies": [
+    "React",
+    "Vite",
+    "Node.js",
+    "Express.js",
+    "SQLite"
+   ]
+  },
+  {
+   "slug": "news-portal",
+   "title": "Dynamic News Portal",
+   "category_label": "Content Management / Web Development",
+   "icon": "Newspaper",
+   "short": "A dynamic news publishing and content management website built with Laravel.",
+   "overview": "A dynamic news publishing website for managing and publishing online news content through a content management system.",
+   "problem": "",
+   "solution": "",
+   "status": "",
+   "note": "",
+   "features": [],
+   "repo_url": "",
+   "demo_url": "",
+   "is_mock": true,
+   "image_note": "",
+   "is_published": true,
+   "is_featured": false,
+   "position": 6,
+   "category_keys": [
+    "web"
+   ],
+   "technologies": [
+    "PHP",
+    "Laravel"
+   ]
+  },
+  {
+   "slug": "azmost-it",
+   "title": "Azmost IT — Business Website",
+   "category_label": "Business Website / Web Development",
+   "icon": "Globe",
+   "short": "A business website providing a professional online presence for digital services.",
+   "overview": "A business website project providing a professional online presence for digital business services.",
+   "problem": "",
+   "solution": "",
+   "status": "A FastAPI back end and PostgreSQL database are planned future development, not current features.",
+   "note": "",
+   "features": [],
+   "repo_url": "",
+   "demo_url": "https://azmostits.com/",
+   "is_mock": true,
+   "image_note": "",
+   "is_published": true,
+   "is_featured": false,
+   "position": 7,
+   "category_keys": [
+    "site"
+   ],
+   "technologies": [
+    "React",
+    "Vite"
+   ]
+  }
+ ]
+}

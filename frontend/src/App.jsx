@@ -7,7 +7,9 @@ import { Reveal, Magnetic, Cursor, Section } from './components/ui.jsx'
 import { TypeRoles, Terminal, Marquee, OrbitRing, Counter } from './components/fx.jsx'
 import Logo from './components/Logo.jsx'
 import { shots } from './images.js'
-import { NAME, TITLE, EMAIL, GITHUB, LINKEDIN, LOCATION, CV, base, FORM_ENDPOINT, filters, skillGroups, projects, experience, education, training } from './data.js'
+import { base, FORM_ENDPOINT } from './data.js'
+import { PortfolioProvider, usePortfolio } from './context/PortfolioContext.jsx'
+import { api, apiEnabled } from './services/api.js'
 
 const Ico = ({ name, size = 20 }) => { const C = Icons[name] || Icons.Code2; return <C size={size} aria-hidden /> }
 
@@ -35,6 +37,7 @@ function Loader({ done }) {
 const NAV = ['about', 'skills', 'projects', 'experience', 'education', 'contact']
 
 function Nav() {
+  const { NAME, TITLE, EMAIL, GITHUB, LINKEDIN, LOCATION, CV, profile: P, about: A, projects, filters, skillGroups, experience, education, training, testimonials, settings } = usePortfolio()
   const [open, setOpen] = useState(false)
   const [hidden, setHidden] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -60,7 +63,7 @@ function Nav() {
   )
   return (
     <motion.header className={'nav' + (scrolled ? ' scrolled' : '')} animate={{ y: hidden && !open ? '-140%' : 0 }} transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }} onFocusCapture={() => setHidden(false)}>
-      <a href="#home" className="brand" aria-label={NAME + ' — home'}><Logo size={34} /><span className="brand-text">Asif<b>Mostofa</b></span></a>
+      <a href="#home" className="brand" aria-label={NAME + ' — home'}><Logo size={34} /><span className="brand-text">{NAME.split(' ')[0]}<b>{NAME.split(' ')[1]}</b></span></a>
       <nav className={open ? 'links open' : 'links'} aria-label="Primary">
         {link('home', 'Home')}
         {NAV.map(l => link(l, l))}
@@ -72,7 +75,9 @@ function Nav() {
 }
 
 function Hero({ show3D }) {
-  const lines = ['Asif Mostofa', 'Md. Nishat']
+  const { NAME, TITLE, EMAIL, GITHUB, LINKEDIN, LOCATION, CV, profile: P, about: A, projects, filters, skillGroups, experience, education, training, testimonials, settings } = usePortfolio()
+  const words = NAME.split(' '), mid = Math.ceil(words.length / 2)
+  const lines = [words.slice(0, mid).join(' '), words.slice(mid).join(' ')].filter(Boolean)
   let n = 0
   return (
     <section id="home" className="hero" onMouseMove={e => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--sx", e.clientX - r.left + "px"); e.currentTarget.style.setProperty("--sy", e.clientY - r.top + "px") }}>
@@ -87,9 +92,9 @@ function Hero({ show3D }) {
                 transition={{ delay: 0.15 + (n++) * 0.04, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>{c === ' ' ? '\u00a0' : c}</motion.span>))}</span>
           ))}
         </h1>
-        <motion.p className="headline" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }}>Building Smart Software Solutions for Real-World Business Challenges.</motion.p>
+        <motion.p className="headline" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }}>{P.headline}</motion.p>
         <motion.p className="roleline" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }}><span>I build</span> <TypeRoles roles={['Laravel applications', 'ERP & inventory software', 'e-commerce platforms', 'AI-powered automation']} /></motion.p>
-        <motion.p className="tagline" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.05 }}>I develop modern web applications, ERP systems, e-commerce platforms, and AI-powered software solutions.</motion.p>
+        <motion.p className="tagline" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.05 }}>{P.tagline}</motion.p>
         <motion.div className="cta" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2 }}>
           <Magnetic href="#projects" className="btn primary">View My Projects <ArrowUpRight size={16} /></Magnetic>
           <Magnetic href={CV} download className="btn ghost"><Download size={16} /> Download CV</Magnetic>
@@ -108,31 +113,31 @@ function Hero({ show3D }) {
 }
 
 function About() {
+  const { NAME, TITLE, EMAIL, GITHUB, LINKEDIN, LOCATION, CV, profile: P, about: A, projects, filters, skillGroups, experience, education, training, testimonials, settings } = usePortfolio()
   const x = useMotionValue(0), y = useMotionValue(0)
   const rx = useTransform(y, [-1, 1], [8, -8]), ry = useTransform(x, [-1, 1], [-8, 8])
   const move = (e) => { const r = e.currentTarget.getBoundingClientRect(); x.set((e.clientX - r.left) / r.width * 2 - 1); y.set((e.clientY - r.top) / r.height * 2 - 1) }
   return (
-    <Section id="about" kicker="01 — About" title="Building digital solutions that solve real business problems.">
+    <Section id="about" kicker="01 — About" title={A.heading}>
       <div className="about">
         <Reveal className="portrait-wrap">
           <motion.div className="portrait" style={{ rotateX: rx, rotateY: ry }} onMouseMove={move} onMouseLeave={() => { x.set(0); y.set(0) }}>
-            <img src={base + 'profile/profile.jpg'} srcSet={`${base}profile/profile-480.jpg 480w, ${base}profile/profile.jpg 800w`} sizes="(max-width: 860px) 300px, 380px" alt={'Portrait of ' + NAME} width="800" height="1000" loading="lazy" decoding="async" />
+            <img src={P.avatar_url || base + 'profile/profile.jpg'} srcSet={P.avatar_url ? undefined : `${base}profile/profile-480.jpg 480w, ${base}profile/profile.jpg 800w`} sizes="(max-width: 860px) 300px, 380px" alt={'Portrait of ' + NAME} width="800" height="1000" loading="lazy" decoding="async" />
             <span className="frame" aria-hidden />
             {["Laravel", "AI", "ERP"].map((t, i) => <span key={t} className={"badge b" + i} aria-hidden>{t}</span>)}
           </motion.div>
         </Reveal>
         <div className="about-copy">
-          <Reveal><p className="lead">I am a Software Engineer with professional experience in software development, full-stack web development, ERP applications, database management, and digital marketing.</p></Reveal>
-          <Reveal delay={0.08}><p>I have developed business-oriented software, including inventory management systems, e-commerce websites, content management systems, seafood costing applications, and AI-powered applications. My technical interests include Laravel development, PHP, JavaScript, Python, API integration, database-driven applications, and AI-powered automation.</p></Reveal>
-          <Reveal delay={0.14}><p>I enjoy building practical software that helps businesses improve their operations, manage information, automate workflows, and provide better digital experiences.</p></Reveal>
+          <Reveal><p className="lead">{A.lead}</p></Reveal>
+          {A.paragraphs.map((t, i) => <Reveal key={i} delay={0.08 + i * 0.06}><p>{t}</p></Reveal>)}
           <Reveal delay={0.2}>
-            <div className="stats"><Counter to={Math.floor((Date.now() - new Date('2022-09-01')) / 31557600000)} suffix="+" label="Years in software" /><Counter to={projects.length} label="Featured projects" /><Counter to={projects.filter(p => p.cats.includes('ai')).length} label="AI-powered projects" /></div>
+            <div className="stats"><Counter to={Math.max(0, Math.floor((Date.now() - new Date(experience.find(e => e.when.includes('Present')) ? '2022-09-01' : Date.now())) / 31557600000))} suffix="+" label="Years in software" /><Counter to={projects.length} label="Featured projects" /><Counter to={projects.filter(p => p.cats.includes('ai')).length} label="AI-powered projects" /></div>
             <ul className="facts">
-              <li><Briefcase size={16} /> Software Engineer, TechKnowGram Limited</li>
-              <li><GraduationCap size={16} /> BSc in CSE, AIUB (2022)</li>
+              {experience[0] && <li><Briefcase size={16} /> {experience[0].title}, {experience[0].org.split(' · ')[0]}</li>}
+              {education[0] && <li><GraduationCap size={16} /> {education[0].degree} · {education[0].year}</li>}
               <li><MapPin size={16} /> {LOCATION}</li>
             </ul>
-            <div className="chips">{['Full Stack Development', 'ERP Software', 'Inventory Systems', 'E-commerce', 'AI Integration', 'Business Automation'].map(t => <span key={t} className="chip">{t}</span>)}</div>
+            <div className="chips">{A.interests.map(t => <span key={t} className="chip">{t}</span>)}</div>
           </Reveal>
         </div>
       </div>
@@ -152,9 +157,10 @@ function TiltCard({ children, className = '' }) {
 }
 
 function Skills() {
+  const { NAME, TITLE, EMAIL, GITHUB, LINKEDIN, LOCATION, CV, profile: P, about: A, projects, filters, skillGroups, experience, education, training, testimonials, settings } = usePortfolio()
   return (
     <Section id="skills" kicker="02 — Skills" title="Technologies I work with.">
-      <OrbitRing items={['PHP', 'Laravel', 'JavaScript', 'Python', 'React', 'Vue.js', 'Flask', 'Node.js', 'MySQL', 'SQLite', 'REST API', 'Express.js']} />
+      {skillGroups.length > 0 && <OrbitRing items={[...new Set(skillGroups.slice(0, 5).flatMap(g => g.items))].filter(t => !t.includes('(')).slice(0, 12)} />}
       <div className="skills">
         {skillGroups.map((g, i) => (
           <Reveal key={g.cat} delay={(i % 4) * 0.06}>
@@ -170,8 +176,10 @@ function Skills() {
   )
 }
 
+const imgsOf = (p) => (p.apiImages?.length ? p.apiImages : shots[p.slug] || [])
+
 function Thumb({ p, big, idx = 0 }) {
-  const img = (shots[p.slug] || [])[idx]
+  const img = imgsOf(p)[idx]
   return (
     <div className={'thumb' + (big ? ' big' : '')}>
       {img ? <img src={img} alt={p.mock ? 'Illustrative UI preview of ' + p.title : p.title + ' screenshot'} loading="lazy" /> :
@@ -189,6 +197,7 @@ function Links({ p }) {
 }
 
 function Projects() {
+  const { NAME, TITLE, EMAIL, GITHUB, LINKEDIN, LOCATION, CV, profile: P, about: A, projects, filters, skillGroups, experience, education, training, testimonials, settings } = usePortfolio()
   const [filter, setFilter] = useState('all')
   const [open, setOpen] = useState(null)
   const [shot, setShot] = useState(0)
@@ -208,6 +217,7 @@ function Projects() {
       <div className="filters" role="group" aria-label="Filter projects">
         {filters.map(([k, label]) => <button key={k} className={'fbtn' + (filter === k ? ' on' : '')} aria-pressed={filter === k} onClick={() => setFilter(k)}>{label}</button>)}
       </div>
+      {show.length === 0 && <p className="note">No projects to show here yet.</p>}
       <motion.div layout className="projects">
         <AnimatePresence mode="popLayout">
           {show.map(pr => (
@@ -232,9 +242,9 @@ function Projects() {
             <motion.div className="modal" role="dialog" aria-modal="true" aria-label={p.title} initial={{ y: 40, scale: 0.97 }} animate={{ y: 0, scale: 1 }} exit={{ y: 20, opacity: 0 }} onClick={e => e.stopPropagation()}>
               <button className="close" onClick={close} aria-label="Close"><X size={18} /></button>
               <Thumb p={p} big idx={shot} />
-              {(shots[p.slug] || []).length > 1 && <div className="gallery">{shots[p.slug].map((im, i) => <button key={im} className={i === shot ? 'on' : ''} onClick={() => setShot(i)} aria-label={'Show screenshot ' + (i + 1)}><img src={im} alt="" loading="lazy" /></button>)}</div>}
+              {imgsOf(p).length > 1 && <div className="gallery">{imgsOf(p).map((im, i) => <button key={im} className={i === shot ? 'on' : ''} onClick={() => setShot(i)} aria-label={'Show screenshot ' + (i + 1)}><img src={im} alt="" loading="lazy" /></button>)}</div>}
               {p.mock && <p className="cap">Illustrative UI preview — a designed mockup of the project, not a screenshot of the live application.</p>}
-              {!p.mock && shots[p.slug]?.length > 0 && p.imageNote && <p className="cap">{p.imageNote}</p>}
+              {!p.mock && imgsOf(p).length > 0 && p.imageNote && <p className="cap">{p.imageNote}</p>}
               <p className="p-cat">{p.category}</p>
               <h3>{p.title}</h3>
               <p>{p.overview}</p>
@@ -254,6 +264,7 @@ function Projects() {
 }
 
 function Experience() {
+  const { NAME, TITLE, EMAIL, GITHUB, LINKEDIN, LOCATION, CV, profile: P, about: A, projects, filters, skillGroups, experience, education, training, testimonials, settings } = usePortfolio()
   return (
     <Section id="experience" kicker="04 — Experience" title="Professional experience.">
       <div className="timeline">
@@ -270,6 +281,7 @@ function Experience() {
 }
 
 function Education() {
+  const { NAME, TITLE, EMAIL, GITHUB, LINKEDIN, LOCATION, CV, profile: P, about: A, projects, filters, skillGroups, experience, education, training, testimonials, settings } = usePortfolio()
   return (
     <Section id="education" kicker="05 — Education" title="Education & training.">
       <div className="edu">
@@ -292,41 +304,53 @@ function Education() {
 }
 
 function ContactForm() {
-  const empty = { name: '', email: '', message: '', hp: '' }
+  const { EMAIL } = usePortfolio()
+  const empty = { name: '', email: '', subject: '', message: '', hp: '' }
   const [f, setF] = useState(empty)
   const [st, setSt] = useState('idle')
+  const [msg, setMsg] = useState('')
   const on = (k) => (e) => setF({ ...f, [k]: e.target.value })
   const submit = async (e) => {
     e.preventDefault()
     if (f.hp) return
-    setSt('sending')
+    setSt('sending'); setMsg('')
     try {
-      const r = await fetch(FORM_ENDPOINT, {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ name: f.name, email: f.email, message: f.message, _subject: 'Portfolio message from ' + f.name, _template: 'table', _captcha: 'false' })
-      })
-      const d = await r.json().catch(() => ({}))
-      if (r.ok && (d.success === true || d.success === 'true')) { setSt('ok'); setF(empty) } else throw new Error('failed')
-    } catch { setSt('err') }
+      if (apiEnabled) {
+        await api.contact({ name: f.name, email: f.email, subject: f.subject, message: f.message, website: f.hp })
+      } else {  // static fallback (no backend configured): FormSubmit email relay
+        const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ name: f.name, email: f.email, message: (f.subject ? f.subject + '\n\n' : '') + f.message, _subject: 'Portfolio message from ' + f.name, _template: 'table', _captcha: 'false' }) })
+        const d = await r.json().catch(() => ({}))
+        if (!(r.ok && (d.success === true || d.success === 'true'))) throw new Error('failed')
+      }
+      setSt('ok'); setF(empty)
+    } catch (err) {
+      setMsg(err?.status === 429 ? 'You have sent several messages recently. Please try again later.' : err?.details?.[0]?.message ? `Please check the form: ${err.details[0].field} — ${err.details[0].message}.` : '')
+      setSt('err')
+    }
   }
   return (
-    <form className="form" onSubmit={submit} noValidate={false}>
-      <label>Name<input required value={f.name} onChange={on('name')} autoComplete="name" maxLength={80} disabled={st === 'sending'} /></label>
-      <label>Email<input required type="email" value={f.email} onChange={on('email')} autoComplete="email" maxLength={120} disabled={st === 'sending'} /></label>
-      <label>Message<textarea required rows="5" value={f.message} onChange={on('message')} maxLength={3000} disabled={st === 'sending'} /></label>
+    <form className="form" onSubmit={submit}>
+      <label>Name<input required minLength={2} value={f.name} onChange={on('name')} autoComplete="name" maxLength={120} disabled={st === 'sending'} /></label>
+      <label>Email<input required type="email" value={f.email} onChange={on('email')} autoComplete="email" maxLength={255} disabled={st === 'sending'} /></label>
+      <label>Subject<input value={f.subject} onChange={on('subject')} maxLength={200} disabled={st === 'sending'} /></label>
+      <label>Message<textarea required minLength={10} rows="5" value={f.message} onChange={on('message')} maxLength={4000} disabled={st === 'sending'} /></label>
       <input className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" value={f.hp} onChange={on('hp')} />
       <button className="btn primary" type="submit" disabled={st === 'sending'}>{st === 'sending' ? 'Sending…' : <>Send Message <ArrowUpRight size={16} /></>}</button>
       <p className={'status ' + st} role="status" aria-live="polite">
         {st === 'ok' && 'Thank you! Your message has been sent. I’ll reply to your email soon.'}
-        {st === 'err' && <>Sorry, the message could not be sent. Please email me directly at <a href={'mailto:' + EMAIL}>{EMAIL}</a>.</>}
+        {st === 'err' && (msg || <>Sorry, the message could not be sent. Please email me directly at <a href={'mailto:' + EMAIL}>{EMAIL}</a>.</>)}
       </p>
     </form>
   )
 }
 
 function Contact() {
-  const rows = [[Mail, 'Email', EMAIL, 'mailto:' + EMAIL], [Linkedin, 'LinkedIn', 'Asif Mostofa Md. Nishat', LINKEDIN], [Github, 'GitHub', 'github.com/Asif20121', GITHUB]]
+  const { NAME, TITLE, EMAIL, GITHUB, LINKEDIN, LOCATION, CV, profile: P, about: A, projects, filters, skillGroups, experience, education, training, testimonials, settings } = usePortfolio()
+  const rows = [[Mail, 'Email', EMAIL, 'mailto:' + EMAIL], [Linkedin, 'LinkedIn', NAME, LINKEDIN], [Github, 'GitHub', GITHUB.replace(/^https?:\/\//, ''), GITHUB]]
   return (
+    <>
+    {testimonials.length > 0 && <Section id="testimonials" kicker="Kind words" title="Testimonials."><div className="edu">{testimonials.map(t => <div key={t.id} className="card"><p>“{t.quote}”</p><p className="res">{t.author}{t.role ? `, ${t.role}` : ""}{t.company ? ` · ${t.company}` : ""}</p></div>)}</div></Section>}
     <Section id="contact" kicker="06 — Contact" title="Let’s build something useful together.">
       <div className="contact">
         <div className="c-left">
@@ -339,10 +363,12 @@ function Contact() {
         <Reveal delay={0.1}><ContactForm /></Reveal>
       </div>
     </Section>
+      </>
   )
 }
 
 function Footer() {
+  const { NAME, TITLE, EMAIL, GITHUB, LINKEDIN, LOCATION, CV, profile: P, about: A, projects, filters, skillGroups, experience, education, training, testimonials, settings } = usePortfolio()
   return (
     <footer className="footer">
       <div className="foot-brand"><Logo size={36} /><div><strong>{NAME}</strong><br /><span>{TITLE}</span></div></div>
@@ -356,7 +382,7 @@ function Footer() {
   )
 }
 
-export default function App() {
+function Site() {
   const [loading, setLoading] = useState(true)
   const [show3D] = useState(canRender3D)
   const { scrollYProgress } = useScroll()
@@ -383,4 +409,18 @@ export default function App() {
       <Footer />
     </>
   )
+}
+
+const Admin = lazy(() => import('./admin/Admin.jsx'))
+
+function Maintenance() {
+  const { settings } = usePortfolio()
+  return settings.maintenance_mode ? <div className="maint"><h1>Back soon</h1><p>{settings.maintenance_message || 'The site is undergoing maintenance.'}</p></div> : null
+}
+
+export default function App() {
+  const [hash, setHash] = useState(window.location.hash)
+  useEffect(() => { const h = () => setHash(window.location.hash); window.addEventListener('hashchange', h); return () => window.removeEventListener('hashchange', h) }, [])
+  if (hash.startsWith('#/admin')) return <Suspense fallback={<div className="adm-boot">Loading…</div>}><Admin /></Suspense>
+  return <PortfolioProvider><Maintenance /><Site /></PortfolioProvider>
 }
